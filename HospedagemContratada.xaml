@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.HospedagemContratada"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F0F4F8">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- TÍTULO: NOME DA SUÍTE -->
+            <Label Text="{Binding QuartoSelecionado.Descricao}"
+                   TextColor="#003E7E"
+                   FontFamily="Kalam"
+                   FontAttributes="Bold"
+                   FontSize="40"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- CARD: HÓSPEDES -->
+            <Frame Padding="20"
+                   BackgroundColor="White"
+                   CornerRadius="20"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Hóspedes"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#003E7E" />
+
+                    <Grid ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto">
+
+                        <Label Grid.Row="0" Grid.Column="0" Text="Adultos:" />
+                        <Label Grid.Row="0" Grid.Column="1"
+                               Text="{Binding QntAdultos}"
+                               TextColor="#003E7E"
+                               FontAttributes="Bold"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="Crianças:" />
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="{Binding QntCriancas}"
+                               TextColor="#003E7E"
+                               FontAttributes="Bold"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- CARD: DATAS -->
+            <Frame Padding="20"
+                   BackgroundColor="White"
+                   CornerRadius="20"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Informações da Estadia"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#003E7E" />
+
+                    <Grid ColumnDefinitions="*,*,*"
+                          RowDefinitions="Auto,Auto">
+
+                        <Label Grid.Row="0" Grid.Column="0" Text="Check-in:" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="Check-out:" />
+                        <Label Grid.Row="0" Grid.Column="2" Text="Estadia:" />
+
+                        <Label Grid.Row="1" Grid.Column="0"
+                               Text="{Binding DataCheckIn, StringFormat='{}{0:dd/MM/yyyy}'}"
+                               TextColor="#003E7E"/>
+
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="{Binding DataCheckOut, StringFormat='{}{0:dd/MM/yyyy}'}"
+                               TextColor="#003E7E"/>
+
+                        <Label Grid.Row="1" Grid.Column="2"
+                               Text="{Binding Estadia}"
+                               TextColor="#003E7E"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- CARD: VALOR TOTAL -->
+            <Frame Padding="20"
+                   BackgroundColor="White"
+                   CornerRadius="20"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+
+                    <Label Text="Valor Total"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#003E7E"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="{Binding ValorTotal, StringFormat='{}{0:c}'}"
+                           FontSize="30"
+                           FontAttributes="Bold"
+                           TextColor="#003E7E"
+                           HorizontalOptions="Center" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- BOTÃO VOLTAR -->
+            <Button Text="Voltar"
+                    BackgroundColor="#003E7E"
+                    TextColor="White"
+                    CornerRadius="15"
+                    Padding="12"
+                    FontSize="18"
+                    Clicked="Button_Clicked"
+                    HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

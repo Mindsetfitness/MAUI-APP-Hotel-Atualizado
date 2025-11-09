@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.ContratacaoHospedagem"
+             Title="Contratação de Hospedagem"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F0F4F8">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- TÍTULO -->
+            <Label Text="Cálculo da Diária"
+                   FontFamily="Kalam"
+                   FontSize="45"
+                   HorizontalOptions="Center"
+                   TextColor="#003E7E" />
+
+            <!-- CARD PRINCIPAL -->
+            <Frame Padding="20"
+                   CornerRadius="20"
+                   BackgroundColor="White"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="20">
+
+                    <!-- ADULTOS / CRIANÇAS -->
+                    <Frame Padding="15"
+                           BackgroundColor="#F7F9FB"
+                           CornerRadius="15">
+
+                        <VerticalStackLayout>
+                            <Label Text="Hóspedes"
+                                   FontSize="18"
+                                   TextColor="#003E7E"
+                                   FontAttributes="Bold"
+                                   Margin="0,0,0,10"/>
+
+                            <Grid RowDefinitions="Auto,Auto"
+                                  ColumnDefinitions="*,*,2*">
+
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="Adultos:" />
+
+                                <Label Grid.Row="0" Grid.Column="1"
+                                       TextColor="#003E7E"
+                                       Text="{Binding Value}"
+                                       BindingContext="{x:Reference stp_adultos}"/>
+
+                                <Stepper Grid.Row="0" Grid.Column="2"
+                                         x:Name="stp_adultos"
+                                         Minimum="0"
+                                         Maximum="10"
+                                         Increment="1" />
+
+                                <Label Grid.Row="1" Grid.Column="0"
+                                       Text="Crianças:" />
+
+                                <Label Grid.Row="1" Grid.Column="1"
+                                       TextColor="#003E7E"
+                                       Text="{Binding Value}"
+                                       BindingContext="{x:Reference stp_criancas}"/>
+
+                                <Stepper Grid.Row="1" Grid.Column="2"
+                                         x:Name="stp_criancas"
+                                         Minimum="0"
+                                         Maximum="10"
+                                         Increment="1" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- SUÍTE -->
+                    <Frame Padding="15"
+                           BackgroundColor="#F7F9FB"
+                           CornerRadius="15">
+
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Escolha sua Suíte"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#003E7E" />
+
+                            <Picker x:Name="pck_quarto"
+                                    Title="Selecione sua Acomodação"
+                                    ItemDisplayBinding="{Binding Descricao}"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- PERÍODO -->
+                    <Frame Padding="15"
+                           BackgroundColor="#F7F9FB"
+                           CornerRadius="15">
+
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="Período da Estadia"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#003E7E" />
+
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="Check-in:" />
+                                <DatePicker x:Name="dtpck_checkin"
+                                            DateSelected="dtpck_checkin_DateSelected"
+                                            Format="dd/MM/yyyy" />
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="Check-out:" />
+                                <DatePicker x:Name="dtpck_checkout"
+                                            Format="dd/MM/yyyy" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- BOTÃO -->
+                    <Button Text="Avançar"
+                            Clicked="Button_Clicked"
+                            BackgroundColor="#003E7E"
+                            TextColor="White"
+                            FontSize="18"
+                            CornerRadius="15"
+                            Padding="12" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
